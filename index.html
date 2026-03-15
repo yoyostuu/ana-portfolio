@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananya's Adventure | Interactive Portfolio</title>
+    <meta name="description" content="Explore Ananya's portfolio through a retro pixel-art adventure game. Discover projects, skills, achievements and more!">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1 class="game-title">ANANYA'S<br>ADVENTURE</h1>
+            <div class="loading-bar"><div class="loading-fill" id="loading-fill"></div></div>
+            <p class="start-hint hidden" id="start-hint">[ Press any key to start ]</p>
+        </div>
+    </div>
+
+    <!-- CRT Overlays -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+        <div class="hud-left">
+            <span id="egg-counter" title="Easter Eggs Found">&#11088; 0 / 5</span>
+        </div>
+        <div class="hud-right">
+            <button id="music-btn" title="Toggle Music">&#128263;</button>
+            <button id="resume-btn" title="Download Resume">&#128196; Resume</button>
+        </div>
+    </div>
+
+    <!-- Interaction Prompt -->
+    <div id="interaction-prompt" class="hidden">Press <span class="prompt-key">E</span> to interact</div>
+
+    <!-- NPC Dialogue -->
+    <div id="npc-dialogue" class="hidden">
+        <p id="npc-text"></p>
+        <span class="dialogue-dismiss">E to dismiss</span>
+    </div>
+
+    <!-- Popup -->
+    <div id="popup-container" class="hidden">
+        <div class="popup-card">
+            <button id="close-btn" aria-label="Close">&times;</button>
+            <div id="popup-content"></div>
+        </div>
+    </div>
+
+    <!-- Hidden Content -->
+    <div id="content-data" style="display:none">
+        <div id="content-home">
+            <h2>&#127968; About Ananya</h2>
+            <div class="about-section">
+                <p>Hey there! I'm <strong>Ananya</strong>, a 2nd-year Computer Science student with a passion for building creative tech projects, AI-powered tools, and diving headfirst into hackathons.</p>
+                <p>I love turning ideas into interactive experiences &mdash; just like this pixel world you're exploring right now! Walk around to discover my projects, skills, and achievements.</p>
+            </div>
+        </div>
+
+        <div id="content-lab">
+            <h2>&#128300; Innovation Lab</h2>
+            <div class="project-card">
+                <h3>SlideWeaver &mdash; PPT Generator</h3>
+                <p>An AI-powered tool that automatically generates beautiful, structured PowerPoint presentations from simple text prompts.</p>
+                <div class="tech-stack">
+                    <span class="badge">Next.js</span>
+                    <span class="badge">AI / ML</span>
+                    <span class="badge">Python</span>
+                    <span class="badge">Vercel</span>
+                </div>
+                <a href="https://slideweaver.vercel.app/" target="_blank" rel="noopener" class="cyber-btn">&#128279; Live Demo</a>
+            </div>
+        </div>
+
+        <div id="content-workshop">
+            <h2>&#128736;&#65039; Workshop &mdash; Skills</h2>
+            <div class="skills-section">
+                <h3>Programming Languages</h3>
+                <div class="skill-chips"><span class="skill-chip lang">Python</span><span class="skill-chip lang">Java</span><span class="skill-chip lang">C#</span></div>
+            </div>
+            <div class="skills-section">
+                <h3>Tools &amp; Technologies</h3>
+                <div class="skill-chips"><span class="skill-chip tool">Git</span><span class="skill-chip tool">GitHub</span><span class="skill-chip tool">VS Code</span><span class="skill-chip tool">OpenCV</span><span class="skill-chip tool">NumPy</span><span class="skill-chip tool">Unity</span><span class="skill-chip tool">Canva</span><span class="skill-chip tool">Lightroom</span><span class="skill-chip tool">Google Sheets</span></div>
+            </div>
+        </div>
+
+        <div id="content-fame">
+            <h2>&#127942; Hall of Fame</h2>
+            <div class="achievement-group">
+                <h3>&#127919; Hackathons &amp; Competitions</h3>
+                <div class="ach-cards">
+                    <div class="ach-card gold"><span class="medal">&#129351;</span><p>IOEL Medalist</p></div>
+                    <div class="ach-card gold"><span class="medal">&#129351;</span><p>IOM Medalist</p></div>
+                    <div class="ach-card silver"><span class="medal">&#127941;</span><p>5th Place &mdash; SOA Hackathon</p></div>
+                </div>
+            </div>
+            <div class="achievement-group">
+                <h3>&#127914; Club Activities</h3>
+                <div class="ach-cards">
+                    <div class="ach-card"><p>IIC Regional Meet &mdash; Event Management</p></div>
+                    <div class="ach-card"><p>IEC &mdash; Event Mgmt &amp; Ops Core Team</p></div>
+                    <div class="ach-card"><p>IEC Club Inauguration</p></div>
+                </div>
+            </div>
+            <div class="achievement-group">
+                <h3>&#128220; Certifications</h3>
+                <div class="ach-cards">
+                    <div class="ach-card cert"><p>IBM &mdash; Introduction to AI</p></div>
+                    <div class="ach-card cert"><p>IIC Regional Meet Participation</p></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-mail">
+            <h2>&#128225; Communication Tower</h2>
+            <div class="contact-links">
+                <a href="mailto:12ananyamoharana34@gmail.com" class="contact-item">&#128231; 12ananyamoharana34@gmail.com</a>
+                <a href="https://github.com/yoyostuu" target="_blank" rel="noopener" class="contact-item">&#128187; github.com/yoyostuu</a>
+                <a href="https://www.linkedin.com/in/ananya-moharana" target="_blank" rel="noopener" class="contact-item">&#128279; linkedin.com/in/ananya-moharana</a>
+            </div>
+            <div class="contact-form-wrap">
+                <h3>Send a Message</h3>
+                <form id="contact-form">
+                    <input type="text" placeholder="Your Name" required id="cf-name">
+                    <input type="email" placeholder="Your Email" required id="cf-email">
+                    <textarea placeholder="Your Message..." required id="cf-msg" rows="3"></textarea>
+                    <button type="submit" class="cyber-btn">&#128232; Send</button>
+                </form>
+                <p id="form-status" class="hidden"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Controls -->
+    <div id="mobile-controls" class="hidden">
+        <div class="dpad">
+            <button class="dpad-btn up" data-dir="up">&#9650;</button>
+            <button class="dpad-btn left" data-dir="left">&#9664;</button>
+            <button class="dpad-btn right" data-dir="right">&#9654;</button>
+            <button class="dpad-btn down" data-dir="down">&#9660;</button>
+        </div>
+        <button class="action-btn" id="mobile-interact">E</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
